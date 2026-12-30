@@ -16,7 +16,7 @@ export default function LoginForm() {
 
     const router = useRouter();
 
-    const {name, setName} = useContext(AuthContext);
+    const {user, setUser} = useContext(AuthContext);
 
     const authenticate = async (e : React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -28,21 +28,22 @@ export default function LoginForm() {
 
         const response = await fetch("http://localhost:5001/api/auth/login", {
             method: "POST",
+            credentials: "include",
             headers: {"Content-Type" : "application/json"},
             body: JSON.stringify({userName, password})
         });
 
         const data = await response.json();
 
-        if(!data.success){
-            alert(data.message);
+        
+        if (!response.ok || !data.success) {
+            alert(data.message || "Invalid username or password");
             return;
         }
 
-        setName(data.name);
-        if(data.role === "Admin"){
-            router.push("/admin");
-        }
+        setUser(data.user);
+
+        router.replace(`/${data.user.role.toLowerCase()}`);
         
     }
 

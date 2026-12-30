@@ -34,8 +34,11 @@ export const loginService = async({userName, password} : LoginCredentials) => {
         return {
             success: true,
             message: "User logged in successfully",
-            name: userExists.rows[0].username,
-            role: userExists.rows[0].role
+            user: {
+                userId: userExists.rows[0].user_id,
+                username: userExists.rows[0].username,
+                role: userExists.rows[0].role
+            }
         }
     } catch (error) {
         return {
